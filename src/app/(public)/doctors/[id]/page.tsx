@@ -6,6 +6,7 @@ import { getDoctorById } from "@/lib/doctor-api";
 import type { Doctor } from "@/types/doctor";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
+import AppointmentBookingForm from "@/components/appointments/AppointmentBookingForm";
 
 export default function DoctorDetailsPage() {
     const params = useParams<{ id: string }>();
@@ -34,18 +35,7 @@ export default function DoctorDetailsPage() {
     if (!doctor) {
         return <p className="py-20 text-center">Doctor not found.</p>;
     }
-    const formatTime = (time: string) => {
-        const [hours, minutes] = time.split(":");
-        const date = new Date();
 
-        date.setHours(Number(hours), Number(minutes));
-
-        return date.toLocaleTimeString("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-        });
-    };
 
     return (
         <main className="mx-auto max-w-4xl px-4 py-12">
@@ -84,18 +74,55 @@ export default function DoctorDetailsPage() {
                             </p>
                         </div>
                     </div>
-                    <div>
-                        <p className="text-sm text-gray-500">Consultation Time</p>
-                        <p className="mt-1 font-semibold">
-                            {formatTime(doctor.startTime)} - {formatTime(doctor.endTime)}
-                        </p>
-                    </div>
+                    {/* Chamber Address */}
+                    {doctor.chamber && (
+                        <div className="mt-8 border-t pt-6">
+                            <h2 className="font-semibold text-[#142B50]">
+                                Chamber Address
+                            </h2>
 
-                    <div>
-                        <p className="text-sm text-gray-500">Available Days</p>
-                        <p className="mt-1 font-semibold">
-                            {doctor.availableDays?.join(", ") || "Not specified"}
-                        </p>
+                            <p className="mt-2 whitespace-pre-line text-gray-600">
+                                {doctor.chamber}
+                            </p>
+                        </div>
+                    )}
+                    {/* Availability */}
+                    <div className="mt-8 border-t pt-6">
+                        <h2 className="font-semibold text-[#142B50]">
+                            Availability
+                        </h2>
+
+                        {/* Available Days */}
+                        <div className="mt-4">
+                            <p className="text-sm text-gray-500">Available Days</p>
+
+                            <div className="mt-2 flex flex-wrap gap-2">
+                                {doctor.availableDays?.map((day) => (
+                                    <span
+                                        key={day}
+                                        className="rounded-md bg-blue-50 px-3 py-2 text-sm font-medium text-[#1E3A8A]"
+                                    >
+                                        {day}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Time Slots */}
+                        <div className="mt-5">
+                            <p className="text-sm text-gray-500">Available Time Slots</p>
+
+                            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                                {doctor.timeSlots?.map((slot) => (
+                                    <div
+                                        key={slot}
+                                        className="rounded-md border px-3 py-2 text-sm text-gray-700"
+                                    >
+                                        {slot}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
 
                     <div className="mt-8">
@@ -106,6 +133,15 @@ export default function DoctorDetailsPage() {
                             {doctor.bio}
                         </p>
                     </div>
+                </CardContent>
+            </Card>
+            <Card className="mt-6">
+                <CardContent className="p-8">
+                    <h2 className="mb-5 text-xl font-semibold text-[#142B50]">
+                        Book an Appointment
+                    </h2>
+
+                    <AppointmentBookingForm doctor={doctor} />
                 </CardContent>
             </Card>
         </main>

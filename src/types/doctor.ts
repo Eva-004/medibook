@@ -7,9 +7,9 @@ export interface Doctor {
     consultationFee: number;
     bio: string;
     image?: string;
+    chamber?: string;
     availableDays?: string[];
-    startTime: string;
-    endTime: string;
+    timeSlots?: string[];
     createdAt: string;
     updatedAt: string;
 }
@@ -21,9 +21,9 @@ export interface DoctorFormData {
     consultationFee: number;
     bio: string;
     image?: string;
+    chamber?: string;
     availableDays: string[];
-    startTime: string;
-    endTime: string;
+    timeSlots: string[];
 }
 
 export interface DoctorResponse {

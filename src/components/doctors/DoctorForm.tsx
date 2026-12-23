@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect } from "react";
@@ -26,11 +25,21 @@ const days = [
     "Sunday",
 ];
 
+const slots = [
+    "09:00 AM - 10:00 AM",
+    "10:00 AM - 11:00 AM",
+    "11:00 AM - 12:00 PM",
+    "02:00 PM - 03:00 PM",
+    "03:00 PM - 04:00 PM",
+    "04:00 PM - 05:00 PM",
+];
+
 export default function DoctorForm({
     profile,
     onSave,
     loading,
 }: DoctorFormProps) {
+    // Form fields এবং availability selection manage করে
     const {
         register,
         handleSubmit,
@@ -45,15 +54,16 @@ export default function DoctorForm({
             consultationFee: 0,
             bio: "",
             image: "",
+            chamber: "",
             availableDays: [],
-            startTime: "",
-            endTime: "",
+            timeSlots: [],
         },
     });
 
     const selectedDays = watch("availableDays") || [];
+    const selectedSlots = watch("timeSlots") || [];
 
-    // Load existing doctor profile
+    // Existing doctor profile form-এ load করে
     useEffect(() => {
         if (profile) {
             reset({
@@ -63,23 +73,29 @@ export default function DoctorForm({
                 consultationFee: profile.consultationFee,
                 bio: profile.bio,
                 image: profile.image || "",
+                chamber: profile.chamber || "",
                 availableDays: profile.availableDays || [],
-                startTime: profile.startTime || "",
-                endTime: profile.endTime || "",
+                timeSlots: profile.timeSlots || [],
             });
         }
     }, [profile, reset]);
 
-    // Toggle available days
+    // Available days select বা unselect করে
     const toggleDay = (day: string) => {
         const updated = selectedDays.includes(day)
             ? selectedDays.filter((item) => item !== day)
             : [...selectedDays, day];
 
-        setValue("availableDays", updated, {
-            shouldDirty: true,
-            shouldValidate: true,
-        });
+        setValue("availableDays", updated, { shouldDirty: true });
+    };
+
+    // Time slots select বা unselect করে
+    const toggleSlot = (slot: string) => {
+        const updated = selectedSlots.includes(slot)
+            ? selectedSlots.filter((item) => item !== slot)
+            : [...selectedSlots, slot];
+
+        setValue("timeSlots", updated, { shouldDirty: true });
     };
 
     return (
@@ -87,7 +103,7 @@ export default function DoctorForm({
             onSubmit={handleSubmit(onSave)}
             className="space-y-8"
         >
-            {/* Professional Information */}
+            {/* Professional information */}
             <div className="space-y-5">
                 <h2 className="text-lg font-semibold text-[#142B50]">
                     Professional Information
@@ -160,19 +176,29 @@ export default function DoctorForm({
                     />
                 </div>
             </div>
+            <div className="space-y-2">
+                <Label>Chamber Address</Label>
+                <Textarea
+                    rows={3}
+                    placeholder="Enter your chamber name and full address..."
+                    {...register("chamber", {
+                        required: true,
+                        minLength: 5,
+                    })}
+                />
+            </div>
 
-            {/* Availability Settings */}
+            {/* Doctor availability settings */}
             <div className="space-y-5 border-t pt-6">
                 <div>
                     <h2 className="text-lg font-semibold text-[#142B50]">
                         Availability Settings
                     </h2>
                     <p className="mt-1 text-sm text-gray-500">
-                        Select your available days and consultation hours.
+                        Select the days and time slots when you are available.
                     </p>
                 </div>
 
-                {/* Available Days */}
                 <div className="space-y-3">
                     <Label>Available Days</Label>
 
@@ -195,26 +221,25 @@ export default function DoctorForm({
                     </div>
                 </div>
 
-                {/* Consultation Time */}
-                <div className="grid gap-5 sm:grid-cols-2">
-                    <div className="space-y-2">
-                        <Label>Start Time</Label>
-                        <Input
-                            type="time"
-                            {...register("startTime", {
-                                required: true,
-                            })}
-                        />
-                    </div>
+                <div className="space-y-3">
+                    <Label>Available Time Slots</Label>
 
-                    <div className="space-y-2">
-                        <Label>End Time</Label>
-                        <Input
-                            type="time"
-                            {...register("endTime", {
-                                required: true,
-                            })}
-                        />
+                    <div className="grid gap-2 sm:grid-cols-2">
+                        {slots.map((slot) => (
+                            <Button
+                                key={slot}
+                                type="button"
+                                variant={
+                                    selectedSlots.includes(slot)
+                                        ? "default"
+                                        : "outline"
+                                }
+                                onClick={() => toggleSlot(slot)}
+                                className="justify-start"
+                            >
+                                {slot}
+                            </Button>
+                        ))}
                     </div>
                 </div>
             </div>
