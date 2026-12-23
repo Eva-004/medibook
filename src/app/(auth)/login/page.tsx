@@ -57,12 +57,17 @@ export default function LoginPage() {
         router.refresh();
     };
 
-    const handleGoogleLogin = async () => {
-        await authClient.signIn.social({
-            provider: "google",
-            callbackURL: "/auth/redirect",
-        });
-    };
+   const handleGoogleLogin = async () => {
+    const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${process.env.NEXT_PUBLIC_CLIENT_URL}/auth/redirect`,
+        errorCallbackURL: `${process.env.NEXT_PUBLIC_CLIENT_URL}/login`,
+    });
+
+    if (error) {
+        console.error("Google login failed:", error.message);
+    }
+};
 
     return (
         <div className="flex min-h-[calc(100vh-72px)] items-center justify-center px-4 py-12">

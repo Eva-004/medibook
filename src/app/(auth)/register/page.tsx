@@ -50,10 +50,15 @@ export default function RegisterPage() {
     };
 
     const handleGoogleRegister = async () => {
-        await authClient.signIn.social({
+        const { error } = await authClient.signIn.social({
             provider: "google",
-            callbackURL: "/auth/redirect",
+            callbackURL: `${process.env.NEXT_PUBLIC_CLIENT_URL}/auth/redirect`,
+            errorCallbackURL: `${process.env.NEXT_PUBLIC_CLIENT_URL}/login`,
         });
+
+        if (error) {
+            console.error("Google login failed:", error.message);
+        }
     };
 
     return (
