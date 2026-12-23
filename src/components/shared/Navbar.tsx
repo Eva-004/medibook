@@ -1,12 +1,19 @@
+"use client"
 import Link from "next/link";
 import { Stethoscope } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/dashboard")) {
+    return null;
+  }
   return (
     <header className="sticky top-0 z-40 border-b bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
+      <div className="mx-auto flex h-16 w-11/12 items-center justify-between px-5">
         <Link href="/" className="flex items-center gap-2">
           <Stethoscope className="size-7 text-[#1E3A8A]" />
 
