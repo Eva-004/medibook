@@ -21,8 +21,7 @@ export default function DashboardNavbar({
           variant="ghost"
           size="icon"
           className="md:hidden"
-          onClick={() => setOpen(true)}
-        >
+          onClick={() => setOpen(true)}>
           <Menu size={22} />
         </Button>
 

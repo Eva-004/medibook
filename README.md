@@ -5,10 +5,10 @@ MediBook is a full-stack doctor appointment booking platform where patients can 
 
 ## Live Links
 
-- **Live Website:** [Add Client Live URL]
-- **Backend API:** [Add Server Live URL]
-- **Client Repository:** [Add Client GitHub URL]
-- **Server Repository:** [Add Server GitHub URL]
+- **Live Website:** https://medibook-three-lake.vercel.app/
+- **Backend API:** https://medibook-server.vercel.app/
+- **Client Repository:** https://github.com/Eva-004/medibook
+- **Server Repository:** https://github.com/Eva-004/medibook-server
 
 ## User Roles
 
@@ -105,7 +105,7 @@ For production, replace the URL with your deployed backend URL.
 
 ```bash
 # Clone the repository
-git clone [CLIENT_REPOSITORY_URL]
+git clone https://github.com/Eva-004/medibook.git
 
 # Go to the project directory
 cd frontend
@@ -122,16 +122,16 @@ Open http://localhost:3000 in your browser.
 ## Test Login Credentials
 
 ### Admin
-- Email: [ADMIN_EMAIL]
-- Password: [ADMIN_PASSWORD]
+- Email: admin@gmail.com
+- Password: Admin1234
 
 ### Doctor
-- Email: [DOCTOR_EMAIL]
-- Password: [DOCTOR_PASSWORD]
+- Email: doctor@gmail.com
+- Password: Doctor1234
 
 ### Patient
-- Email: [PATIENT_EMAIL]
-- Password: [PATIENT_PASSWORD]
+- Email: test@gmail.com
+- Password: Test1234
 
 ## Design Decision
 
