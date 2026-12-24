@@ -1,36 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# MediBook – Doctor Appointment Booking Platform
 
-First, run the development server:
+MediBook is a full-stack doctor appointment booking platform where patients can find doctors, book appointments, and make online payments. Doctors can manage their appointments, while admins can manage users and monitor payments.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Live Links
+
+- **Live Website:** [Add Client Live URL]
+- **Backend API:** [Add Server Live URL]
+- **Client Repository:** [Add Client GitHub URL]
+- **Server Repository:** [Add Server GitHub URL]
+
+## User Roles
+
+MediBook has three roles with different permissions:
+
+### 1. Patient
+- Register and log in using email/password or Google.
+- Browse and search doctors.
+- View doctor details and availability.
+- Book appointments.
+- Pay for approved appointments through Stripe.
+- View appointment history and payment status.
+
+### 2. Doctor
+- Create and update doctor profiles.
+- Set available days and time slots.
+- View appointment requests.
+- Approve or reject pending appointments.
+- Mark approved appointments as completed.
+- View dashboard statistics.
+
+### 3. Admin
+- View all registered users.
+- Change user roles.
+- Block and unblock users.
+- View all payment transactions.
+- Monitor total revenue and payment statistics.
+
+## Features
+
+- Email and password authentication.
+- Google authentication.
+- Role-based dashboards.
+- Public doctor listing and doctor details.
+- Doctor profile management.
+- Appointment booking with availability validation.
+- Appointment status management.
+- Stripe Checkout integration.
+- Payment history and transaction management.
+- Dashboard statistics based on database data.
+- Admin user and payment management.
+- Responsive user interface.
+- Loading, empty, and error states.
+
+## Technology Stack
+
+### Frontend
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- Better Auth Client
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Better Auth
+- Stripe
+
+## Authentication
+
+MediBook uses Better Auth for email/password and Google authentication.
+
+The frontend communicates with the backend using session cookies. The browser sends credentials with private API requests, and the backend verifies the session before allowing access.
+
+Session cookies are used instead of manually storing authentication tokens in localStorage. This helps protect session credentials from JavaScript access.
+
+## Payment System
+
+MediBook uses Stripe Checkout for online payments.
+
+1. A patient books an appointment.
+2. The doctor approves the appointment.
+3. The patient starts the Stripe Checkout process.
+4. Stripe processes the payment.
+5. The backend verifies the payment through a Stripe webhook.
+6. The appointment payment status is updated in MongoDB.
+
+## Environment Variables
+
+Create a `.env.local` file in the client root directory:
+
+```env
+NEXT_PUBLIC_SERVER_URL=http://localhost:5000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For production, replace the URL with your deployed backend URL.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Installation and Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Clone the repository
+git clone [CLIENT_REPOSITORY_URL]
 
-## Learn More
+# Go to the project directory
+cd frontend
 
-To learn more about Next.js, take a look at the following resources:
+# Install dependencies
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start development server
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open http://localhost:3000 in your browser.
 
-## Deploy on Vercel
+## Test Login Credentials
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Admin
+- Email: [ADMIN_EMAIL]
+- Password: [ADMIN_PASSWORD]
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Doctor
+- Email: [DOCTOR_EMAIL]
+- Password: [DOCTOR_PASSWORD]
+
+### Patient
+- Email: [PATIENT_EMAIL]
+- Password: [PATIENT_PASSWORD]
+
+## Design Decision
+
+I chose a clean navy-blue and white color scheme for MediBook because a healthcare platform should feel simple, professional, and easy to navigate.
+
+I also used separate dashboards for patients, doctors, and admins so that each role can easily access the features and information relevant to them.
+
+## Author
+
+**Foreda Jannat Eva**
+
+CSE Student | Full-Stack Web Developer
