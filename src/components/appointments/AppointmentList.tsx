@@ -8,6 +8,7 @@ import {
 import type { Appointment } from "@/types/appointment";
 
 import { Button } from "@/components/ui/button";
+import { createCheckout } from "@/lib/payment-api";
 import {
     Card,
     CardContent,
@@ -22,6 +23,7 @@ export default function AppointmentList({
     const [appointments, setAppointments] = useState<Appointment[]>([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
+    const [payingId, setPayingId] = useState<string | null>(null);
 
     // Logged-in user's appointment list load করে
     const fetchAppointments = async () => {
@@ -72,6 +74,19 @@ export default function AppointmentList({
     if (loading) {
         return <p className="py-10 text-center">Loading appointments...</p>;
     }
+
+    const handlePayment = async (appointmentId: string) => {
+        try {
+            setPayingId(appointmentId);
+
+            const checkoutUrl = await createCheckout(appointmentId);
+
+            window.location.href = checkoutUrl;
+        } catch (error) {
+            alert(error instanceof Error ? error.message : "Payment failed");
+            setPayingId(null);
+        }
+    };
 
     return (
         <div className="space-y-4">
@@ -182,6 +197,24 @@ export default function AppointmentList({
                                             }
                                         >
                                             Mark Completed
+                                        </Button>
+                                    )}
+                                </div>
+                            )}
+                            {role === "patient" && appointment.status === "approved" && (
+                                <div className="mt-4">
+                                    {appointment.paymentStatus === "paid" ? (
+                                        <span className="text-sm font-medium text-green-600">
+                                            Payment Completed
+                                        </span>
+                                    ) : (
+                                        <Button
+                                            onClick={() => handlePayment(appointment._id)}
+                                            disabled={payingId === appointment._id}
+                                        >
+                                            {payingId === appointment._id
+                                                ? "Redirecting..."
+                                                : "Pay Now"}
                                         </Button>
                                     )}
                                 </div>

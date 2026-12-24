@@ -40,7 +40,7 @@ const dashboardItems: Record<UserRole, DashboardNavItem[]> = {
     },
     {
       label: "Payment History",
-      href: "/dashboard/patient/payments",
+      href: "/dashboard/patient/payment-history",
       icon: CreditCard,
     },
   ],

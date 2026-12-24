@@ -16,6 +16,7 @@ export interface Appointment {
     appointmentDate: string;
     timeSlot: string;
     reason: string;
+    paymentStatus?: "unpaid" | "paid";
     status: AppointmentStatus;
     createdAt: string;
     updatedAt: string;
