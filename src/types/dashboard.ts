@@ -7,3 +7,21 @@ export interface DashboardNavItem {
   href: string;
   icon: LucideIcon;
 }
+export interface DashboardStats {
+    totalAppointments?: number;
+    pendingAppointments?: number;
+    approvedAppointments?: number;
+    completedAppointments?: number;
+    totalPaid?: number;
+    totalEarnings?: number;
+    totalUsers?: number;
+    totalDoctors?: number;
+    totalPatients?: number;
+    totalPayments?: number;
+    totalRevenue?: number;
+}
+
+export interface DashboardStatsResponse {
+    success: boolean;
+    data: DashboardStats;
+}
