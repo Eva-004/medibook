@@ -10,6 +10,10 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { authClient } from "@/lib/auth-client";
 
 import type { UserRole, DashboardNavItem } from "@/types/dashboard";
 
@@ -90,7 +94,13 @@ function SidebarContent({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
 
+  const handleLogout = async () => {
+    await authClient.signOut();
+    router.push("/login");
+    router.refresh();
+  };
   return (
     <div className="flex h-full flex-col bg-[#142B50] p-4 text-white">
       <Link href="/" className="mb-9 flex items-center gap-3 px-2">
@@ -119,11 +129,10 @@ function SidebarContent({
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors ${
-                active
-                  ? "bg-white font-semibold text-[#142B50]"
-                  : "text-blue-100 hover:bg-white/10 hover:text-white"
-              }`}
+              className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors ${active
+                ? "bg-white font-semibold text-[#142B50]"
+                : "text-blue-100 hover:bg-white/10 hover:text-white"
+                }`}
             >
               <Icon size={19} />
               {item.label}
@@ -131,6 +140,14 @@ function SidebarContent({
           );
         })}
       </nav>
+      <Button
+        variant="ghost"
+        onClick={handleLogout}
+        className="mt-auto w-full justify-start gap-3 text-white hover:bg-white/10 hover:text-white"
+      >
+        <LogOut size={19} />
+        Logout
+      </Button>
     </div>
   );
 }
