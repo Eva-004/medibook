@@ -9,6 +9,7 @@ import {
   CreditCard,
   UserRound,
   Users,
+  Stethoscope,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
@@ -36,6 +37,11 @@ const dashboardItems: Record<UserRole, DashboardNavItem[]> = {
       label: "Dashboard",
       href: "/dashboard/patient",
       icon: LayoutDashboard,
+    },
+    {
+      label: "Find Doctors",
+      href: "/doctors",
+      icon: Stethoscope,
     },
     {
       label: "My Appointments",
